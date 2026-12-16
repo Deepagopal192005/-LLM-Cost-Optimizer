@@ -1,0 +1,1 @@
+Capture 3 actual screenshots from the running application and save them here as 01-workload.png, 02-review.png and 03-results.png. Do not create fake screenshots for the submission.
