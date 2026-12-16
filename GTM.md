@@ -1,0 +1,13 @@
+# GTM.md
+
+**Target user.** The first buyer persona is an Engineering Manager or Staff Engineer at a 20–200-person B2B SaaS company that has shipped at least one LLM-backed feature and now spends roughly $1,000–$20,000/month across hosted model APIs. This person owns reliability and cloud spend but does not have a dedicated ML platform team. The economic buyer is often the CTO or VP Engineering.
+
+**Trigger moment.** The need becomes urgent after a monthly provider invoice jumps, a new AI feature expands traffic, or finance asks why gross margin fell. The user searches for phrases such as “reduce LLM API costs”, “OpenAI token cost calculator”, “Claude vs GPT pricing for classification”, and “prompt caching savings”. The product should meet that moment with a no-login estimate and a clear audit trail rather than a vague “AI can save 80%” claim.
+
+**Where they spend time.** Reach engineering managers and hands-on builders through Hacker News (Show HN, when launch rules allow), relevant Reddit communities such as r/LocalLLaMA and r/MachineLearning (follow each community's promotion rules), Latent Space newsletter/community, The Batch, MLOps Community Slack, LangChain/LlamaIndex community spaces, and engineering leaders' public X lists. Contribute useful cost breakdowns first; do not spam links.
+
+**First 100 users in 30 days, no paid budget.** Week 1: ask 15 developer/founder contacts for feedback and publish a short transparent teardown of a sample workload. Week 2: publish a Show HN post and a Product Hunt upcoming page; share a 90-second demo on LinkedIn/X. Week 3: answer 10 relevant cost-optimization questions with calculations and invite readers to test their own workload. Week 4: run a small live clinic where engineers bring a redacted bill and receive a report. Target funnel: 500 qualified visits, 100 completed reports (20% completion), 20 feedback conversations, and 10 qualified Meterline introductions. These are goals, not historical results.
+
+**One Meterline-only distribution channel.** Meterline can place the optimizer inside its own committed-capacity sales and onboarding workflow and invite existing API-capacity prospects to run their actual workload through it. A neutral third-party calculator cannot use Meterline's first-party customer relationships and sales follow-up context in the same way.
+
+**Week-one success.** 100 completed reports, at least 30% of reports with two or more workload lines, 15 email opt-ins, 5 qualified high-spend leads, and fewer than 2% failed report saves. Track source and quality, not raw page views alone. If conversion is low, interview abandoners before adding more features.
