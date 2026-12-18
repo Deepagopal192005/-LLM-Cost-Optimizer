@@ -22,6 +22,8 @@
     "express": "^4.21.2",
     "helmet": "^8.0.0",
     "lucide-react": "^0.468.0",
+    "nodemailer": "^10.6.7",
+    "pdfkit": "^0.21.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "resend": "^4.1.2",
@@ -40,9 +42,9 @@
     "eslint": "^9.19.0",
     "eslint-plugin-react-hooks": "^5.1.0",
     "globals": "^15.14.0",
+    "tsx": "^4.19.2",
     "typescript": "~5.7.2",
     "typescript-eslint": "^8.22.0",
-    "tsx": "^4.19.2",
     "vite": "^6.1.0",
     "vitest": "^3.0.5"
   }
