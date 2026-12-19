@@ -108,7 +108,8 @@ export default function App() {
     setMessage('');
 
     try {
-      const r = await fetch('/api/intake', {
+const r = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/intake`, {
+
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ description })
@@ -146,7 +147,8 @@ export default function App() {
     setMessage('');
 
     try {
-      const r = await fetch('/api/reports', {
+const r = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/reports`, {
+
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ lines, totals })
@@ -186,7 +188,8 @@ export default function App() {
     setMessage('');
 
     try {
-      const r = await fetch('/api/leads', {
+const r = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/leads`, {
+
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
