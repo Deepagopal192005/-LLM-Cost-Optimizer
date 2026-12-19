@@ -1113,27 +1113,21 @@ app.get('/api/og/:id.svg', async (req, res) => {
 });
 
 // --------------------------------------------------
-// FRONTEND STATIC FILES
+// SERVER EXPORT AND LOCAL DEVELOPMENT
 // --------------------------------------------------
 
-app.use(express.static('dist'));
+export default app;
 
-app.get('*', (_req, res) => {
-  res.sendFile('index.html', {
-    root: 'dist',
+// Keep local development working.
+// Vercel manages the server when deployed.
+if (!process.env.VERCEL) {
+  app.listen(port, () => {
+    console.log(`Tokenwise API listening on port ${port}`);
+
+    console.log('Configuration:', {
+      databaseConfigured: Boolean(supabase),
+      aiConfigured: Boolean(process.env.LLM_API_KEY),
+      emailConfigured: smtpConfigured,
+    });
   });
-});
-
-// --------------------------------------------------
-// START SERVER
-// --------------------------------------------------
-
-app.listen(port, () => {
-  console.log(`Tokenwise API listening on port ${port}`);
-
-  console.log('Configuration:', {
-    databaseConfigured: Boolean(supabase),
-    aiConfigured: Boolean(process.env.LLM_API_KEY),
-    emailConfigured: smtpConfigured,
-  });
-});
+}
