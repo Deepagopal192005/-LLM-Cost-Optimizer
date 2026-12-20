@@ -17,7 +17,15 @@ const app = express();
 app.set('trust proxy', 1);
 
 const port = Number(process.env.PORT ?? 8787);
-const appUrl = (process.env.APP_URL ?? 'http://localhost:5173').replace(/\/$/, '');
+// Frontend URL: where users return to create another analysis.
+const appUrl = (
+  process.env.APP_URL ?? 'https://tokenwise-api-two.vercel.app'
+).replace(/\/+$/, '');
+
+// Backend URL: where public report pages and API endpoints are hosted.
+const apiUrl = (
+  process.env.API_URL ?? 'https://tokenwise-api-two.vercel.app'
+).replace(/\/+$/, '');
 
 app.use(
   helmet({
@@ -37,7 +45,13 @@ app.use(
 
 app.use(
   cors({
-    origin: (process.env.CLIENT_ORIGIN ?? 'http://localhost:5173').split(','),
+    origin: (
+      process.env.CLIENT_ORIGIN ??
+      'https://tokenwise-api-two.vercel.app,http://localhost:5173,http://localhost:5174'
+    )
+      .split(',')
+      .map((origin) => origin.trim())
+      .filter(Boolean),
   })
 );
 
@@ -664,7 +678,7 @@ app.post(
         });
       }
 
-      const reportUrl = `${appUrl}/report/${row.id}`;
+      const reportUrl = `${apiUrl}/report/${row.id}`;
 
       console.log('Report saved successfully:', row.id);
 
@@ -796,7 +810,7 @@ app.post(
         });
       }
 
-      const reportUrl = `${appUrl}/report/${data.reportId}`;
+      const reportUrl = `${apiUrl}/report/${data.reportId}`;
       const pdfBuffer = await createReportPdf(
         data.reportId,
         report.public_payload as PdfReportPayload
@@ -826,22 +840,44 @@ app.post(
             },
           ],
           html: `
-            <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:24px">
-              <h2>Your Tokenwise report is ready</h2>
-              <p>Thank you for using Tokenwise.</p>
-              <p>Your LLM cost report is ready. A PDF copy is attached to this email for viewing, printing, or saving.</p>
-              <p>
-                <a
-                  href="${reportUrl}"
-                  style="display:inline-block;padding:12px 20px;background:#102c2b;color:#ffffff;text-decoration:none;border-radius:6px"
-                >
-                  Open your report
-                </a>
-              </p>
-              <p>If the button does not work, copy this link:</p>
-              <p>${reportUrl}</p>
-              <p>Regards,<br/>Tokenwise Team</p>
-            </div>
+            <!DOCTYPE html>
+            <html>
+              <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>Your Tokenwise Report</title>
+              </head>
+              <body style="font-family:Arial,sans-serif;background:#f5f7f6;padding:24px;color:#172a27">
+                <div style="max-width:600px;margin:auto;background:#ffffff;padding:28px;border-radius:12px">
+                  <h2 style="color:#102c2b">Your Tokenwise report is ready!</h2>
+                  <p>Thank you for using Tokenwise.</p>
+                  <p>Your LLM cost optimization report is ready. A PDF copy is attached to this email.</p>
+
+                  <p style="margin:30px 0">
+                    <a
+                      href="${reportUrl}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style="display:inline-block;padding:14px 24px;background:#102c2b;color:#ffffff;text-decoration:none;border-radius:6px;font-weight:bold"
+                    >
+                      Open Your Report
+                    </a>
+                  </p>
+
+                  <p style="font-size:13px;color:#536862">
+                    If the button does not work, copy and paste this link into your browser:
+                  </p>
+                  <p style="font-size:13px;word-break:break-all">
+                    <a href="${reportUrl}" style="color:#087f70">${reportUrl}</a>
+                  </p>
+
+                  <hr style="border:none;border-top:1px solid #e5eae8;margin:25px 0">
+                  <p style="font-size:13px;color:#536862">
+                    Regards,<br><strong>Tokenwise Team</strong>
+                  </p>
+                </div>
+              </body>
+            </html>
           `,
         });
 
@@ -960,7 +996,7 @@ app.get('/report/:id', async (req, res) => {
 
           <meta
             property="og:image"
-            content="${appUrl}/api/og/${req.params.id}.svg"
+            content="${apiUrl}/api/og/${req.params.id}.svg"
           />
 
           <meta
@@ -980,7 +1016,7 @@ app.get('/report/:id', async (req, res) => {
 
           <meta
             name="twitter:image"
-            content="${appUrl}/api/og/${req.params.id}.svg"
+            content="${apiUrl}/api/og/${req.params.id}.svg"
           />
         </head>
 
@@ -1006,9 +1042,6 @@ app.get('/report/:id', async (req, res) => {
 
           <ul>${lines}</ul>
 
-          <a href="${appUrl}">
-            Create your own analysis
-          </a>
 
         </body>
       </html>
@@ -1113,13 +1146,11 @@ app.get('/api/og/:id.svg', async (req, res) => {
 });
 
 // --------------------------------------------------
-// SERVER EXPORT AND LOCAL DEVELOPMENT
+// START SERVER
 // --------------------------------------------------
 
-export default app;
-
-// Keep local development working.
-// Vercel manages the server when deployed.
+// Vercel imports this Express app as a serverless function.
+// Only start a local listener when running outside Vercel.
 if (!process.env.VERCEL) {
   app.listen(port, () => {
     console.log(`Tokenwise API listening on port ${port}`);
@@ -1131,3 +1162,5 @@ if (!process.env.VERCEL) {
     });
   });
 }
+
+export default app;

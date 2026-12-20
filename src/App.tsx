@@ -664,22 +664,30 @@ const r = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/leads`, {
             </div>
 
             {reportId && (
-              <div className="share-box">
-                <b>Report created</b>
-                <a href={`/report/${reportId}`} target="_blank" rel="noreferrer">
-                  {window.location.origin}/report/{reportId}
-                </a>
-                <button
-                  className="secondary"
-                  onClick={() =>
-                    navigator.clipboard.writeText(
-                      `${window.location.origin}/report/${reportId}`
-                    )
-                  }
-                >
-                  Copy link
-                </button>
-              </div>
+            
+<div className="share-box">
+  <b>Report created</b>
+
+  <a
+    href={`${import.meta.env.VITE_API_BASE_URL}/report/${reportId}`}
+    target="_blank"
+    rel="noreferrer"
+  >
+    {`${import.meta.env.VITE_API_BASE_URL}/report/${reportId}`}
+  </a>
+
+  <button
+    className="secondary"
+    onClick={() =>
+      navigator.clipboard.writeText(
+        `${import.meta.env.VITE_API_BASE_URL}/report/${reportId}`
+      )
+    }
+  >
+    Copy link
+  </button>
+</div>
+
             )}
 
             {saved && (
