@@ -92,3 +92,21 @@ Live URL: **ADD YOUR DEPLOYED URL**
 ## Run history
 
 Initialize Git and make meaningful commits as you work. The assignment expects commits on at least five distinct calendar days; this archive does not fabricate dates or commit history. Follow `BUILD_LOG.md` and record actual work.
+
+## Screenshots
+
+### 1. Tokenwise Dashboard
+![Tokenwise Dashboard](screenshots/img1.png)
+![Tokenwise Dashboard](screenshots/img2.png)
+![Tokenwise Dashboard](screenshots/img3.png)
+![Tokenwise Dashboard](screenshots/img4.png)
+![Tokenwise Dashboard](screenshots/img5.png)
+### 2. Mail Configuration
+![Tokenwise Dashboard](screenshots/img6.png)
+
+## Video Link
+
+### 2. Demo
+[▶ Watch Tokenwise Dashboard Demo](screenshots/Tokenwise.mp4)
+
+
